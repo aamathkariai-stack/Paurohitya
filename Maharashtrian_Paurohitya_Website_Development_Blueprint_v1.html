@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Product requirements, UX, architecture, phased implementation, testing and deployment blueprint for a Maharashtrian Paurohitya commercial website.">
+<title>Maharashtrian Paurohitya Website | Development Blueprint v1.0</title>
+<style>
+:root{--ink:#28221e;--muted:#6d625a;--saffron:#b65b20;--maroon:#642b32;--gold:#bd9146;--cream:#fbf6ed;--paper:#fffdf9;--line:#e7dac7;--green:#356b50;--blue:#345d78}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(125deg,#4c2029,#7d3b31 60%,#a65d2e);color:#fff;padding:56px max(6vw,24px) 48px;position:relative;overflow:hidden}
+header:after{content:"ॐ";position:absolute;right:7%;top:-50px;font:260px Georgia;color:#ffffff12}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#f1d8a6;font-weight:700}
+h1{font:clamp(34px,5vw,58px)/1.08 Georgia,serif;max-width:900px;margin:14px 0}
+header p{max-width:780px;color:#f6e9dc;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.pill{border:1px solid #ffffff55;border-radius:30px;padding:6px 12px;font-size:12px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:auto;gap:28px;padding:30px 24px}
+nav{position:sticky;top:18px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 36px);overflow:auto}
+nav strong{display:block;color:var(--maroon);margin-bottom:10px}nav a{display:block;text-decoration:none;color:var(--muted);padding:5px 8px;border-radius:6px;font-size:13px}nav a:hover{background:#f4eadb;color:var(--maroon)}
+main{min-width:0}.section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,34px);margin-bottom:22px;box-shadow:0 4px 18px #4c2b1608}
+h2{font:30px/1.2 Georgia,serif;color:var(--maroon);margin:0 0 16px}h3{font-size:18px;color:var(--maroon);margin:24px 0 8px}h4{margin:14px 0 5px;color:#70402d}
+p{margin:8px 0 13px}.muted{color:var(--muted)}.callout{border-left:4px solid var(--gold);background:#f8f0e2;padding:14px 16px;border-radius:0 8px 8px 0;margin:16px 0}.warning{border-left-color:#b65b20;background:#fff0e8}.success{border-left-color:var(--green);background:#edf5ef}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{border:1px solid var(--line);background:#fff;border-radius:12px;padding:16px}.card b{color:var(--maroon)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 11px;border:1px solid var(--line)}th{background:#f3e8d8;color:#5a302d}ul,ol{padding-left:22px}li{margin:5px 0}
+code,pre{font-family:Consolas,monospace}code{background:#f2eadf;padding:2px 5px;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#29252a;color:#f8eddf;padding:18px;border-radius:10px;font-size:13px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.step{background:#f6ecdd;border:1px solid #dfc9a8;border-radius:9px;padding:10px 12px;font-weight:600}.arrow{color:var(--saffron);font-weight:bold}
+.tag{display:inline-block;background:#f2e7d7;color:#71412b;border-radius:20px;padding:3px 9px;font-size:12px;margin:2px}
+.phase{border-left:3px solid var(--gold);padding:2px 0 4px 18px;margin:18px 0}.phase h3{margin-top:0}
+.checklist li{list-style:"☐  ";padding-left:5px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:14px}nav{position:relative;top:0;max-height:none}header{padding:40px 24px}table{display:block;overflow-x:auto}}
+@media print{body{background:white;font-size:11pt}.layout{display:block;padding:0}nav{display:none}.section{break-inside:avoid;box-shadow:none;margin:0 0 14px;border:1px solid #ccc}header{background:#642b32!important;print-color-adjust:exact}a{color:inherit}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Product blueprint · Discovery baseline · Version 1.0</div>
+ <h1>Maharashtrian Paurohitya<br>Commercial Website</h1>
+ <p>A 3D-enabled spiritual brand experience connected to a practical service-booking, religious-product commerce and online-consultation platform.</p>
+ <div class="meta"><span class="pill">Primary market: Pune &amp; Pimpri-Chinchwad</span><span class="pill">New website</span><span class="pill">Commercial + spiritual identity</span><span class="pill">IDE-ready development brief</span></div>
+</header>
+<div class="layout">
+<nav>
+ <strong>Document navigation</strong>
+ <a href="#executive">1. Executive brief</a><a href="#assumptions">2. Assumptions & decisions</a><a href="#objectives">3. Objectives & scope</a><a href="#experience">4. Brand, UX & 3D direction</a><a href="#assets">5. Existing 3D assets</a><a href="#sitemap">6. Sitemap & modules</a><a href="#journeys">7. User journeys</a><a href="#logic">8. Business logic</a><a href="#architecture">9. Technical architecture</a><a href="#data">10. Data model</a><a href="#security">11. Security & privacy</a><a href="#phases">12. Phased implementation</a><a href="#testing">13. QA & testing</a><a href="#deployment">14. Deployment</a><a href="#operations">15. Operations & analytics</a><a href="#acceptance">16. Acceptance criteria</a><a href="#risks">17. Risks & controls</a><a href="#ide">18. Master IDE prompt</a><a href="#handover">19. Handover checklist</a>
+</nav>
+<main>
+<section class="section" id="executive">
+<h2>1. Executive brief</h2>
+<p>Build a responsive, multilingual-ready commercial website for a Pune-region Maharashtrian Pandit/Panditji offering Paurohitya services, religious products and paid online consultations. The public-facing experience should communicate authenticity, trust, tradition and service clarity. The application layer must support real bookings, availability, payment records, orders, stock, consultations and administration.</p>
+<div class="callout"><b>Core product principle:</b> the 3D experience is the brand and discovery layer; it must never obstruct booking, accessibility, page speed or checkout. Every 3D section must have a lightweight mobile fallback and a clear call to action.</div>
+<div class="grid">
+ <div class="card"><b>Service commerce</b><p>Discover rituals, understand inclusions and book an appointment.</p></div>
+ <div class="card"><b>Product commerce</b><p>Browse religious products, pay online and track orders.</p></div>
+ <div class="card"><b>Consultation commerce</b><p>Choose a consultation type, reserve a slot and receive meeting details.</p></div>
+ <div class="card"><b>Operations</b><p>Manage customers, calendar, bookings, payments, products, stock and reports.</p></div>
+</div>
+</section>
+<section class="section" id="assumptions">
+<h2>2. Discovery baseline: confirmed and pending</h2>
+<h3>Confirmed in Discovery Round 1</h3>
+<ul><li>Website approach: commercial website with spiritual 3D identity integrated into its design.</li><li>Business: Paurohitya services + religious products + online consultations.</li><li>Target geography: Pune and Pimpri-Chinchwad.</li><li>Booking/payment direction: full online booking with payments.</li><li>Visual identity: combination of traditional Maharashtrian, premium spiritual and modern Vedic styles.</li><li>New website; no existing site integration is required.</li></ul>
+<h3>Not yet confirmed — provisional planning assumptions</h3>
+<table><tr><th>Topic</th><th>Planning assumption (must be validated)</th></tr>
+<tr><td>Service coverage</td><td>Major Maharashtrian Hindu pujas, sanskars, havans and festival rituals.</td></tr>
+<tr><td>Delivery</td><td>Primarily customer venue/home; online consultations separately.</td></tr>
+<tr><td>Products</td><td>Puja kits, brass/copper items, religious books and festival kits.</td></tr>
+<tr><td>Inventory</td><td>Small owned inventory, with supplier procurement where required.</td></tr>
+<tr><td>Consultations</td><td>Audio/video appointment; platform/vendor to be selected.</td></tr>
+<tr><td>Pricing</td><td>Fixed packages for standard services and enquiry/quotation for variable cases.</td></tr>
+<tr><td>Languages</td><td>Marathi, Hindi and English are recommended, subject to approval.</td></tr>
+<tr><td>Operations</td><td>Panditji as primary administrator; assistant access can be added.</td></tr>
+<tr><td>Notifications</td><td>WhatsApp and email initially; SMS optional.</td></tr>
+<tr><td>Brand name</td><td>Working name only: “Abhijit Paurohitya Seva”. Confirm the actual business/brand name before launch.</td></tr></table>
+<div class="callout warning"><b>Important:</b> Do not treat provisional assumptions as approved business requirements. Confirm service list, fees, samagri responsibility, travel radius, consultation scope, brand name, language translations, refund policy and tax/invoice requirements before production release.</div>
+</section>
+<section class="section" id="objectives">
+<h2>3. Objectives, users and scope</h2>
+<h3>Business objectives</h3><ul><li>Generate qualified enquiries and confirmed puja bookings.</li><li>Reduce manual calls for routine service, availability and pricing questions.</li><li>Sell relevant religious products with clear fulfilment status.</li><li>Monetise online consultations through pre-booked paid slots.</li><li>Give Panditji one place to manage daily operations and customer communication.</li><li>Build a distinctive, credible digital brand for the Pune region.</li></ul>
+<h3>Primary user roles</h3>
+<table><tr><th>Role</th><th>Capabilities</th></tr><tr><td>Visitor/customer</td><td>Browse, register, book, pay, order, consult, view own history.</td></tr><tr><td>Panditji/admin</td><td>Manage services, availability, bookings, quotations, orders, products, consultations and reports.</td></tr><tr><td>Assistant/operator</td><td>Limited operational access: confirm bookings, update fulfilment, contact customers.</td></tr><tr><td>Inventory operator (optional)</td><td>Manage stock, purchase/receipts, dispatch and returns.</td></tr></table>
+<h3>Version 1.0 scope</h3>
+<div class="grid"><div class="card"><b>Included</b><ul><li>Public website and CMS-like content controls</li><li>Service catalogue and booking</li><li>Availability calendar</li><li>Payment gateway integration</li><li>Product catalogue, cart and checkout</li><li>Basic inventory and order workflow</li><li>Consultation booking</li><li>Admin dashboard, reports and notifications</li><li>SEO, analytics, responsive design</li></ul></div><div class="card"><b>Out of scope unless separately approved</b><ul><li>Multi-pandit marketplace and commission settlement</li><li>Full ERP/accounting package</li><li>Automated horoscope/astrology engine</li><li>Live Panchang calculation engine</li><li>Native iOS/Android apps</li><li>International shipping and multi-currency</li><li>AI-generated religious prescriptions</li></ul></div></div>
+</section>
+<section class="section" id="experience">
+<h2>4. Brand, UX and 3D direction</h2>
+<p>Use a restrained combination: traditional materials and motifs with modern spacing, typography, navigation and conversion-focused layouts. Avoid making every page visually heavy or overly animated.</p>
+<div class="grid">
+ <div class="card"><b>Colour direction</b><p>Deep maroon, saffron, muted antique gold, warm ivory and dark charcoal. Maintain accessible contrast.</p></div>
+ <div class="card"><b>Visual language</b><p>Maharashtrian wada woodwork, temple details, toran, rangoli geometry, brass lamps, kalash and traditional textile patterns.</p></div>
+ <div class="card"><b>Typography</b><p>Readable Devanagari-capable font for Marathi; clean sans-serif for English UI. Confirm font licences and loading performance.</p></div>
+ <div class="card"><b>Motion</b><p>Slow, purposeful transitions. No continuous distracting movement, loud audio or forced intro animation.</p></div>
+</div>
+<h3>Recommended homepage sequence</h3><ol><li>Compact header: logo, Services, Products, Consultations, About, Contact, language selector and Book Now.</li><li>Hero: optional 3D wada/temple-inspired environment, short positioning statement and primary “Book a Puja” CTA.</li><li>Trust strip: service area, experience/credentials only when verified, customer testimonials only with permission.</li><li>Popular Paurohitya services with clear starting price or “Request a quote”.</li><li>How booking works: choose ritual → share details → availability confirmation → payment → service.</li><li>Religious product categories and featured kits.</li><li>Online consultation section.</li><li>About Panditji and tradition/credentials.</li><li>Testimonials, FAQs, service-area information and footer.</li></ol>
+<h3>3D UX rules</h3><ul><li>Provide a “Skip animation” or “Explore services” path immediately.</li><li>Use lazy loading; load 3D only when the hero is visible or user opts in.</li><li>Use compressed GLB/glTF assets and texture optimisation.</li><li>On low-power/mobile devices, use a static poster or lightweight 2D composition.</li><li>Respect reduced-motion preferences and avoid motion that blocks reading.</li><li>Do not place booking forms inside a 3D scene; use normal accessible HTML controls.</li><li>Keep all navigation, service information and checkout usable if WebGL fails.</li></ul>
+</section>
+<section class="section" id="assets">
+<h2>5. Working with your downloaded 3D elements</h2>
+<p>Before development, inventory every downloaded asset. Do not assume that every model is suitable for real-time web use. The IDE team should inspect format, polygon count, texture size, scale, origin, licence and mobile performance.</p>
+<h3>Asset intake checklist</h3>
+<table><tr><th>Check</th><th>What to inspect</th><th>Action</th></tr><tr><td>File format</td><td>GLB/GLTF preferred; FBX, OBJ, BLEND may need conversion.</td><td>Convert working assets to GLB/glTF where practical.</td></tr><tr><td>Geometry</td><td>Polygon/triangle count, hidden geometry, duplicate meshes.</td><td>Decimate/optimise without visible quality loss.</td></tr><tr><td>Textures</td><td>Resolution, file size, missing maps, colour space.</td><td>Resize and compress; use KTX2/Basis where supported.</td></tr><tr><td>Materials</td><td>PBR maps, transparency, emissive materials.</td><td>Test under the website lighting environment.</td></tr><tr><td>Scale/origin</td><td>Real-world scale, pivot, orientation, camera framing.</td><td>Set consistent units and useful origins.</td></tr><tr><td>Licensing</td><td>Commercial-use permission, attribution, redistribution rights.</td><td>Record source and licence for each asset.</td></tr><tr><td>Performance</td><td>Download size, draw calls, GPU load.</td><td>Compress, reduce draw calls and create mobile fallback.</td></tr></table>
+<h3>Suggested project folder</h3><pre>public/
+  assets/
+    3d/
+      hero-wada.glb
+      temple-interior.glb
+      diya.glb
+      puja-thali.glb
+    textures/
+    images/
+    posters/
+  fonts/
+docs/
+  asset-register.xlsx
+  licences/
+  design-references/</pre>
+<h3>Asset register fields</h3><p>Asset ID, filename, source URL/vendor, licence, intended page, file format, file size, polygon count, texture sizes, optimisation status, mobile fallback, approval status.</p>
+<div class="callout"><b>Recommended implementation:</b> React Three Fiber (Three.js renderer for React) for interactive 3D sections. Use Drei helpers where appropriate. Keep the 3D canvas isolated as a component so that the rest of the site remains fast and functional.</div>
+</section>
+<section class="section" id="sitemap">
+<h2>6. Sitemap and functional modules</h2>
+<table><tr><th>Area</th><th>Pages/screens</th><th>Key functionality</th></tr>
+<tr><td>Public</td><td>Home, About, Contact, FAQ, Gallery, Testimonials</td><td>Brand discovery, trust, enquiry, SEO content.</td></tr>
+<tr><td>Paurohitya</td><td>Service listing, service detail, booking, booking status</td><td>Service inclusions, duration, location, samagri, price, date/time, payment.</td></tr>
+<tr><td>Products</td><td>Category, product detail, cart, checkout, order tracking</td><td>Variants, stock, delivery PIN code, coupon, payment, returns.</td></tr>
+<tr><td>Consultations</td><td>Consultation listing, slot booking, confirmation</td><td>Type, duration, fee, availability, meeting link or call instructions.</td></tr>
+<tr><td>Customer account</td><td>Register/login, profile, addresses, bookings, orders</td><td>Secure access to customer-specific records.</td></tr>
+<tr><td>Admin</td><td>Dashboard, calendar, services, bookings, products, inventory, orders, consultations, customers, content, settings, reports</td><td>Role-controlled business operations and audit trail.</td></tr></table>
+</section>
+<section class="section" id="journeys">
+<h2>7. End-to-end customer and admin journeys</h2>
+<h3>A. Paurohitya service booking</h3>
+<div class="flow"><span class="step">Browse service</span><span class="arrow">→</span><span class="step">Select date/location</span><span class="arrow">→</span><span class="step">Enter ritual details</span><span class="arrow">→</span><span class="step">Check availability</span><span class="arrow">→</span><span class="step">Quote/price</span><span class="arrow">→</span><span class="step">Pay advance</span><span class="arrow">→</span><span class="step">Confirmation</span></div>
+<ol><li>Customer selects a published service and reads inclusions, exclusions and preparation guidance.</li><li>Customer selects preferred date/time, venue address and locality/PIN code.</li><li>Form captures only necessary details: name, phone, email (optional), ceremony type, expected attendees (if relevant), language preference and notes.</li><li>System checks service area, duration, travel buffer and calendar availability.</li><li>For fixed-price services, show the price and payment schedule. For custom services, create an enquiry pending admin quotation.</li><li>Reserve the slot temporarily during checkout; release it automatically if payment is not completed within the configured hold period.</li><li>Verify payment server-side using the gateway webhook; never rely only on the browser success screen.</li><li>Confirm booking, generate booking reference, update calendar and send notification.</li><li>Admin can reschedule, cancel, mark service completed and record balance collection.</li></ol>
+<h3>B. Religious product purchase</h3>
+<div class="flow"><span class="step">Browse products</span><span class="arrow">→</span><span class="step">Add to cart</span><span class="arrow">→</span><span class="step">Address/PIN check</span><span class="arrow">→</span><span class="step">Shipping/tax</span><span class="arrow">→</span><span class="step">Payment</span><span class="arrow">→</span><span class="step">Pick-pack-dispatch</span><span class="arrow">→</span><span class="step">Delivered</span></div>
+<ul><li>Validate stock at checkout and decrement/reserve stock according to the agreed inventory policy.</li><li>Calculate shipping and applicable tax based on configured rules; obtain professional tax/accounting review before launch.</li><li>Create order only with a unique order number and verified payment state.</li><li>Track statuses: Pending Payment, Confirmed, Processing, Packed, Shipped, Delivered, Cancelled, Return Requested, Refunded.</li><li>Record stock movements for sales, returns, damage and manual adjustments.</li></ul>
+<h3>C. Online consultation</h3>
+<div class="flow"><span class="step">Choose consultation</span><span class="arrow">→</span><span class="step">Select slot</span><span class="arrow">→</span><span class="step">Share topic</span><span class="arrow">→</span><span class="step">Pay fee</span><span class="arrow">→</span><span class="step">Receive instructions</span><span class="arrow">→</span><span class="step">Consultation</span><span class="arrow">→</span><span class="step">Complete</span></div>
+<p>Do not expose meeting links publicly. Send access details only to the confirmed customer. Provide cancellation/reschedule rules and a clear statement of what the consultation does and does not include.</p>
+<h3>D. Admin daily workflow</h3><ol><li>Open dashboard and review today's appointments, new enquiries and pending payments.</li><li>Confirm or quote service requests; check travel time and calendar conflicts.</li><li>Review product orders, stock exceptions and dispatch tasks.</li><li>Send customer updates and record any offline payment or operational change.</li><li>Close completed jobs and review daily collections and outstanding balances.</li></ol>
+</section>
+<section class="section" id="logic">
+<h2>8. Business rules and status models</h2>
+<h3>Booking rules</h3><ul><li>Each service has configurable duration, buffer time, service area, pricing mode, advance percentage/amount, samagri responsibility and cancellation policy.</li><li>Availability must be checked on the server, not only in the browser.</li><li>Prevent overlapping confirmed bookings; apply travel buffer between offsite appointments.</li><li>Use a temporary slot hold with expiry during payment checkout.</li><li>Allow admin override only with a reason and audit record.</li><li>Store all timestamps consistently (UTC in database; display Asia/Kolkata to users).</li><li>Use idempotency keys and unique gateway references to prevent duplicate payment processing.</li></ul>
+<h3>Suggested booking statuses</h3><p><span class="tag">Enquiry</span><span class="tag">Awaiting Quote</span><span class="tag">Awaiting Payment</span><span class="tag">Payment Verification</span><span class="tag">Confirmed</span><span class="tag">Reschedule Requested</span><span class="tag">Cancelled</span><span class="tag">Completed</span><span class="tag">No-show</span><span class="tag">Refund Pending</span><span class="tag">Refunded</span></p>
+<h3>Payment rules</h3><ul><li>Integrate a gateway such as Razorpay only after merchant KYC and account approval.</li><li>Use hosted checkout or gateway-approved components; do not store card numbers, CVV or UPI PIN.</li><li>Verify signatures and payment status on the backend; process signed webhooks.</li><li>Maintain separate records for order/booking amount, advance, balance, refund and gateway transaction.</li><li>Never mark an order paid based solely on a client redirect.</li><li>Define whether booking is confirmed on advance payment or only after admin approval.</li></ul>
+<h3>Inventory rules</h3><ul><li>Maintain SKU, variant, selling price, cost (restricted), available quantity, reorder level and active/inactive state.</li><li>Every stock change creates an immutable stock movement record with reason and reference.</li><li>Do not permit negative stock unless an authorised admin setting explicitly allows backorders.</li><li>Returns are inspected before restocking; damaged goods go to a separate non-saleable status.</li></ul>
+<h3>Pricing and quote rules</h3><ul><li>Price can be fixed, “starting from”, or quotation-only.</li><li>Quote should specify service, inclusions, travel, samagri, taxes if applicable, validity date, advance and balance.</li><li>Store the accepted quote snapshot against the booking so later price edits do not change existing commitments.</li></ul>
+</section>
+<section class="section" id="architecture">
+<h2>9. Recommended technical architecture</h2>
+<p>Use a maintainable full-stack architecture. This is a recommended starting point, not a mandatory vendor lock-in.</p>
+<div class="grid">
+ <div class="card"><b>Frontend</b><p>Next.js + TypeScript + React. Responsive UI, SEO metadata, server/client rendering as appropriate.</p></div>
+ <div class="card"><b>3D</b><p>Three.js + React Three Fiber + Drei. GLB/glTF assets, compressed textures and static fallbacks.</p></div>
+ <div class="card"><b>Backend</b><p>Next.js server actions/API routes or a separate Node.js service. Validate every business operation server-side.</p></div>
+ <div class="card"><b>Database</b><p>PostgreSQL. Prisma ORM or equivalent migrations and typed data access.</p></div>
+ <div class="card"><b>Authentication</b><p>Managed auth or secure session-based authentication; RBAC for admin/operator roles.</p></div>
+ <div class="card"><b>Payments</b><p>Razorpay or another RBI-compliant payment provider suitable for the merchant and use case.</p></div>
+ <div class="card"><b>Notifications</b><p>Approved WhatsApp Business provider, transactional email and optional SMS.</p></div>
+ <div class="card"><b>Hosting</b><p>AWS: frontend/app hosting, managed PostgreSQL, object storage/CDN, secrets, logs and backups.</p></div>
+</div>
+<h3>Logical architecture</h3><pre>
+Customer browser / mobile
+        |
+        +-- Public website, account, checkout, 3D experience
+        |
+   CDN / WAF / HTTPS
+        |
+ Next.js application / API layer
+        |
+        +-- Authentication & role permissions
+        +-- Service catalogue & booking engine
+        +-- Availability / calendar engine
+        +-- Product / cart / order engine
+        +-- Inventory & stock ledger
+        +-- Consultation scheduling
+        +-- Payment orchestration & webhook handler
+        +-- Notification service
+        +-- Admin / reports / audit log
+        |
+ PostgreSQL database
+        |
+        +-- Object storage for images/documents
+        +-- Payment gateway
+        +-- WhatsApp / email / SMS provider
+        +-- Video meeting provider
+</pre>
+<h3>Environment separation</h3><table><tr><th>Environment</th><th>Purpose</th><th>Data</th></tr><tr><td>Local</td><td>Developer coding and unit tests</td><td>Seed/test data only</td></tr><tr><td>Development</td><td>Integration and feature review</td><td>Fake gateway/sandbox data</td></tr><tr><td>Staging/UAT</td><td>Business acceptance and production rehearsal</td><td>Masked or synthetic data</td></tr><tr><td>Production</td><td>Live customer transactions</td><td>Real, protected business data</td></tr></table>
+</section>
+<section class="section" id="data">
+<h2>10. Initial data model</h2>
+<p>Design relational entities with foreign keys, constraints, indexes and migration scripts. Final schema must be reviewed against the confirmed business rules.</p>
+<table><tr><th>Entity</th><th>Purpose / important fields</th></tr>
+<tr><td>users</td><td>id, name, email, phone, password/auth provider, status, created_at</td></tr>
+<tr><td>roles / user_roles</td><td>Admin, operator, inventory role; permission mapping.</td></tr>
+<tr><td>customer_profiles</td><td>user_id, preferred_language, contact preferences.</td></tr>
+<tr><td>addresses</td><td>customer_id, address lines, locality, city, PIN, landmark.</td></tr>
+<tr><td>services</td><td>name, slug, category, description, duration, pricing_mode, price, active.</td></tr>
+<tr><td>service_inclusions</td><td>service_id, inclusion/exclusion, samagri responsibility, notes.</td></tr>
+<tr><td>availability_rules</td><td>working days, hours, blocked dates, buffers, lead time.</td></tr>
+<tr><td>bookings</td><td>booking_no, customer_id, service_id, venue, start/end, status, quote snapshot.</td></tr>
+<tr><td>booking_status_history</td><td>booking_id, old/new status, actor, reason, timestamp.</td></tr>
+<tr><td>products / categories</td><td>SKU, title, description, price, tax configuration, active state.</td></tr>
+<tr><td>inventory_movements</td><td>product_id, quantity change, movement type, reference, actor, timestamp.</td></tr>
+<tr><td>carts / cart_items</td><td>Customer cart and selected variants/quantities.</td></tr>
+<tr><td>orders / order_items</td><td>Order number, customer, address, price snapshots, fulfilment status.</td></tr>
+<tr><td>consultation_types</td><td>Type, duration, fee, mode, description.</td></tr>
+<tr><td>consultation_appointments</td><td>Customer, slot, payment, meeting provider reference, status.</td></tr>
+<tr><td>payments / refunds</td><td>Internal reference, provider reference, amount, status, webhook event.</td></tr>
+<tr><td>notifications</td><td>Channel, template, destination, delivery status, retry count.</td></tr>
+<tr><td>reviews / testimonials</td><td>Rating, moderated content, consent and publication status.</td></tr>
+<tr><td>content_pages / media</td><td>SEO content, images, language variants and publication status.</td></tr>
+<tr><td>audit_logs</td><td>Actor, action, entity, before/after summary, timestamp.</td></tr></table>
+<div class="callout warning">Sensitive religious or family details such as Gotra, birth details or family lineage should not be collected by default. Collect only when operationally necessary, explain why, obtain consent and restrict access.</div>
+</section>
+<section class="section" id="security">
+<h2>11. Security, privacy and compliance</h2>
+<ul><li>HTTPS everywhere; secure cookies, CSRF protection where applicable, rate limiting and input validation.</li><li>RBAC enforced on the server for every admin/API action; hide-only UI restrictions are insufficient.</li><li>Use a secrets manager/environment secrets; never commit credentials, API keys or production database URLs.</li><li>Hash passwords using a modern password hashing algorithm if managing passwords directly; preferably use a reputable authentication provider.</li><li>Validate and sanitise all user inputs; protect against SQL injection, XSS, CSRF, SSRF and insecure file uploads.</li><li>Verify payment webhook signatures; use idempotent event processing and reconciliation.</li><li>Back up the database, encrypt backups and test restoration.</li><li>Publish privacy policy, terms, cancellation/refund policy, shipping policy and contact details.</li><li>Obtain consent before marketing messages, testimonials, photos or recordings. Provide opt-out mechanisms.</li><li>Have Indian legal, tax and privacy requirements reviewed by qualified professionals before launch, including applicable provisions of the DPDP framework and consumer/ecommerce requirements.</li></ul>
+</section>
+<section class="section" id="phases">
+<h2>12. Phased development and implementation plan</h2>
+<p>Indicative plan for a small professional team. Actual duration depends on asset quality, content readiness, payment/provider approvals and the final scope.</p>
+<div class="phase"><h3>Phase 0 — Discovery and project foundation <span class="tag">1 week</span></h3><b>Activities</b><ul><li>Complete remaining business discovery and approve scope.</li><li>Finalise brand name, logo, service catalogue, product list, prices and policies.</li><li>Review downloaded 3D assets and licensing.</li><li>Prepare user stories, acceptance criteria, sitemap and wireframes.</li><li>Confirm hosting, payment, WhatsApp and email vendors.</li></ul><b>Deliverables:</b> Approved BRD, backlog, design direction, asset register, architecture decision record and project plan.</div>
+<div class="phase"><h3>Phase 1 — UX/UI and design system <span class="tag">1–2 weeks</span></h3><ul><li>Design desktop/mobile layouts and Marathi text handling.</li><li>Create reusable components, colour/type tokens, navigation and forms.</li><li>Prototype 3D hero and static fallback.</li><li>Review conversion journeys with Panditji.</li></ul><b>Exit gate:</b> Approved key screens and mobile experience.</div>
+<div class="phase"><h3>Phase 2 — Platform foundation <span class="tag">1–2 weeks</span></h3><ul><li>Create repository, code standards, CI checks and environment configuration.</li><li>Implement app shell, database, migrations, authentication and RBAC.</li><li>Build logging, error handling, audit events and admin shell.</li><li>Set up development/staging environments.</li></ul><b>Exit gate:</b> Secure login, database connectivity, deployable baseline.</div>
+<div class="phase"><h3>Phase 3 — Public website and 3D experience <span class="tag">2 weeks</span></h3><ul><li>Build homepage, About, service catalogue, service details, contact, FAQs and gallery.</li><li>Integrate optimised GLB models and responsive fallbacks.</li><li>Add SEO metadata, structured content and language framework.</li><li>Test 3D performance on mid-range Android and desktop.</li></ul><b>Exit gate:</b> Public website content is navigable and 3D never blocks essential actions.</div>
+<div class="phase"><h3>Phase 4 — Paurohitya booking engine <span class="tag">2–3 weeks</span></h3><ul><li>Build service configuration, calendar, availability, service area and travel buffers.</li><li>Build booking form, quote workflow, slot hold and status history.</li><li>Integrate payment sandbox, signed webhooks, receipts and refunds workflow.</li><li>Build admin calendar and booking management.</li></ul><b>Exit gate:</b> End-to-end test booking with payment, cancellation and reschedule.</div>
+<div class="phase"><h3>Phase 5 — Product ecommerce and inventory <span class="tag">2–3 weeks</span></h3><ul><li>Build product categories, variants, search, product detail and cart.</li><li>Build address/PIN validation, shipping rules and checkout.</li><li>Implement stock ledger, order lifecycle, dispatch and return/refund workflow.</li><li>Build admin product, inventory and order screens.</li></ul><b>Exit gate:</b> Test purchase from cart to delivery status and stock reconciliation.</div>
+<div class="phase"><h3>Phase 6 — Online consultations and notifications <span class="tag">1–2 weeks</span></h3><ul><li>Configure consultation types, duration, fees and available slots.</li><li>Integrate approved video/audio meeting approach or managed meeting links.</li><li>Send booking/order/payment notifications through approved channels.</li><li>Build reminder, cancellation and failed-notification retry handling.</li></ul><b>Exit gate:</b> Paid consultation can be booked, attended and closed.</div>
+<div class="phase"><h3>Phase 7 — Admin, analytics and content completion <span class="tag">1–2 weeks</span></h3><ul><li>Complete dashboards, reports, customer records and content controls.</li><li>Configure service/product data, translations, images and policy pages.</li><li>Train Panditji/assistant and prepare operating procedures.</li></ul><b>Exit gate:</b> Business users can operate routine tasks without developer intervention.</div>
+<div class="phase"><h3>Phase 8 — QA, UAT, security and performance <span class="tag">2 weeks</span></h3><ul><li>Execute full test plan in Section 13.</li><li>Resolve critical/high defects and retest regression suite.</li><li>Perform payment reconciliation, backup restore and access review.</li><li>Obtain written UAT approval.</li></ul><b>Exit gate:</b> No open critical/high defects; agreed performance and security checks passed.</div>
+<div class="phase"><h3>Phase 9 — Production launch and hypercare <span class="tag">1 week + ongoing</span></h3><ul><li>Deploy production infrastructure, domain, SSL, monitoring and backups.</li><li>Switch payment gateway to live only after end-to-end approval.</li><li>Run smoke tests and controlled launch.</li><li>Monitor bookings, payment webhooks, order fulfilment, errors and performance.</li><li>Provide 2–4 weeks of agreed hypercare.</li></ul><b>Exit gate:</b> Business owner signs off live operations and support ownership.</div>
+<div class="callout success"><b>Indicative overall delivery:</b> approximately 13–19 weeks for the scope described, assuming timely content, decisions and vendor approvals. A smaller MVP can be released earlier by launching service booking first, then adding ecommerce and consultation features in subsequent releases.</div>
+</section>
+<section class="section" id="testing">
+<h2>13. QA and end-to-end testing strategy</h2>
+<h3>Test levels</h3><ul><li><b>Unit:</b> pricing, availability, tax/shipping calculation, status transitions, permissions.</li><li><b>Integration:</b> database, payment gateway, webhook, email/WhatsApp, meeting provider.</li><li><b>System/E2E:</b> complete customer journeys from landing page to completion.</li><li><b>UI/responsive:</b> supported browsers, Android/iOS devices, keyboard and screen-reader checks.</li><li><b>Performance:</b> Core Web Vitals, 3D load, API latency, concurrent booking attempts.</li><li><b>Security:</b> authentication, authorisation, injection, file upload, secrets and payment controls.</li><li><b>UAT:</b> Panditji and operational user validate real business scenarios using test data.</li></ul>
+<h3>Core end-to-end test scenarios</h3>
+<table><tr><th>ID</th><th>Scenario</th><th>Expected result</th></tr>
+<tr><td>QA-01</td><td>Customer books available fixed-price puja and pays advance.</td><td>One confirmed booking, one verified payment, calendar updated, notification sent.</td></tr>
+<tr><td>QA-02</td><td>Two customers attempt same slot concurrently.</td><td>Only one valid slot reservation/confirmation; no double booking.</td></tr>
+<tr><td>QA-03</td><td>Payment fails or customer closes checkout.</td><td>No false confirmation; slot hold expires and becomes available.</td></tr>
+<tr><td>QA-04</td><td>Gateway reports success through webhook after browser failure.</td><td>Backend reconciles payment and updates booking once.</td></tr>
+<tr><td>QA-05</td><td>Custom quote request.</td><td>Enquiry created; admin quote can be issued, accepted and paid.</td></tr>
+<tr><td>QA-06</td><td>Admin reschedules/cancels a booking.</td><td>Availability recalculated; reason and history recorded; customer notified.</td></tr>
+<tr><td>QA-07</td><td>Customer buys last unit of a product.</td><td>Stock reservation prevents overselling.</td></tr>
+<tr><td>QA-08</td><td>Order cancellation/return/refund.</td><td>Refund status and stock movement follow configured policy.</td></tr>
+<tr><td>QA-09</td><td>Customer books paid consultation.</td><td>Slot blocked, payment verified, meeting details shared privately.</td></tr>
+<tr><td>QA-10</td><td>Unauthorised user opens admin URL/API.</td><td>Access denied server-side; event logged where appropriate.</td></tr>
+<tr><td>QA-11</td><td>3D/WebGL unavailable or reduced-motion enabled.</td><td>Fallback shown; all site functionality remains usable.</td></tr>
+<tr><td>QA-12</td><td>Mobile user completes booking and checkout.</td><td>No layout obstruction; form and payment flow work on small screens.</td></tr>
+<tr><td>QA-13</td><td>Duplicate webhook delivered.</td><td>Idempotency prevents duplicate payment/order/booking updates.</td></tr>
+<tr><td>QA-14</td><td>Restore database backup to isolated environment.</td><td>Recovery succeeds and documented recovery point/time are measured.</td></tr></table>
+<h3>Defect severity</h3><table><tr><th>Severity</th><th>Definition</th><th>Release rule</th></tr><tr><td>Critical</td><td>Payment/security/data loss, double booking, checkout unavailable.</td><td>Must fix before launch.</td></tr><tr><td>High</td><td>Major journey broken, wrong price/stock, admin cannot operate.</td><td>Must fix before launch.</td></tr><tr><td>Medium</td><td>Workaround exists; limited feature or display issue.</td><td>Fix or formally accept with owner.</td></tr><tr><td>Low</td><td>Minor cosmetic/content issue.</td><td>May enter approved backlog.</td></tr></table>
+</section>
+<section class="section" id="deployment">
+<h2>14. Production deployment plan</h2>
+<h3>Recommended AWS deployment pattern</h3><ul><li>Route 53 for DNS (if domain is registered with AWS or delegated).</li><li>CloudFront for CDN and static asset delivery; AWS WAF as required.</li><li>Application hosting on AWS App Runner, ECS Fargate or an appropriate managed platform. Select after estimating traffic, team capability and operating budget.</li><li>Amazon RDS for PostgreSQL, private networking and automated backups.</li><li>S3 for product images, gallery media and downloadable files; CloudFront for delivery.</li><li>Secrets Manager or Systems Manager Parameter Store for secrets.</li><li>CloudWatch for application logs, metrics and alarms.</li><li>ACM for TLS certificates.</li></ul>
+<h3>Deployment pipeline</h3><pre>
+Developer branch
+   -> Pull request + code review
+   -> Lint + type check + unit tests
+   -> Build + dependency/security scan
+   -> Deploy to Development
+   -> Integration / E2E tests
+   -> Promote to Staging
+   -> UAT approval + backup check
+   -> Approved production deployment
+   -> Smoke tests + monitoring
+   -> Rollback if release health fails
+</pre>
+<h3>Production readiness checklist</h3><ul class="checklist"><li>Domain ownership and DNS verified.</li><li>HTTPS certificate active; HTTP redirects to HTTPS.</li><li>Production database is private and not publicly exposed.</li><li>Secrets are stored outside source control.</li><li>Database backup schedule and restore test completed.</li><li>Payment gateway live credentials and webhook signature validation tested.</li><li>WhatsApp/email sender approved and templates validated.</li><li>Admin MFA enabled where supported; least-privilege access configured.</li><li>Monitoring, alert routing and error tracking enabled.</li><li>Privacy, terms, cancellation, refund and shipping policies published.</li><li>SEO sitemap, robots, canonical URLs and analytics configured.</li><li>Rollback procedure and release owner documented.</li></ul>
+<h3>Budget planning note</h3><p>Do not commit to a monthly AWS budget until the hosting design, expected visitors, 3D asset sizes, database size, email/SMS/WhatsApp volume, backups and support needs are estimated. Obtain a cost estimate using AWS Pricing Calculator. Start with a modest architecture but avoid putting the database or admin surface on an unsecured public endpoint.</p>
+</section>
+<section class="section" id="operations">
+<h2>15. Post-launch operations and analytics</h2>
+<h3>Operational dashboard KPIs</h3>
+<div class="grid"><div class="card"><b>Bookings</b><p>New enquiries, confirmed bookings, completion rate, cancellations, reschedules and upcoming 7-day schedule.</p></div><div class="card"><b>Revenue</b><p>Service collections, product sales, consultation collections, advances, balances and refunds.</p></div><div class="card"><b>Commerce</b><p>Orders, average order value, conversion, stock-outs, returns and dispatch ageing.</p></div><div class="card"><b>Customer</b><p>New/repeat customers, review score, enquiry response time and repeat booking rate.</p></div></div>
+<h3>Support and maintenance</h3><ul><li>Daily: review failed payments, failed notifications, new enquiries and stock exceptions.</li><li>Weekly: review booking conversion, customer feedback, pending fulfilment and backups.</li><li>Monthly: dependency updates, access review, performance review, cost review and restore-test schedule.</li><li>Maintain a release log, incident log, known-issues list and vendor contact register.</li></ul>
+</section>
+<section class="section" id="acceptance">
+<h2>16. Business acceptance criteria</h2>
+<ul class="checklist"><li>Visitor can discover services and understand pricing/inclusions without calling.</li><li>Customer can request or confirm an eligible booking on mobile and desktop.</li><li>Availability engine prevents conflicting confirmed bookings.</li><li>Payment state is verified on the server and reconciles with provider records.</li><li>Admin can manage bookings, reschedule/cancel with history and record completion.</li><li>Customer can buy an available product and receive order status updates.</li><li>Stock ledger reconciles with order, cancellation and return movements.</li><li>Customer can reserve and pay for a consultation slot.</li><li>Admin can manage products, services, content and operational settings.</li><li>Role permissions prevent unauthorised access to customer and business data.</li><li>3D assets render acceptably on target devices and fallback is functional.</li><li>All essential journeys work with keyboard navigation and without 3D.</li><li>Policies, consent, contact details and business identity are approved.</li><li>UAT sign-off, backup restore test and production smoke test are complete.</li></ul>
+</section>
+<section class="section" id="risks">
+<h2>17. Key project risks and controls</h2>
+<table><tr><th>Risk</th><th>Impact</th><th>Control</th></tr><tr><td>Oversized 3D models</td><td>Slow load, poor mobile experience.</td><td>Asset audit, compression, lazy load, mobile fallback.</td></tr><tr><td>Unclear service inclusions/pricing</td><td>Disputes and abandoned bookings.</td><td>Approved service catalogue and quote snapshots.</td></tr><tr><td>Calendar conflict/travel time</td><td>Double booking or late arrival.</td><td>Server-side locking, buffer and travel rules.</td></tr><tr><td>Payment webhook errors</td><td>Incorrect paid/unpaid status.</td><td>Signature validation, idempotency and reconciliation.</td></tr><tr><td>Unverified product stock</td><td>Overselling and cancellations.</td><td>Stock ledger and reservation policy.</td></tr><tr><td>Unapproved imagery/testimonials</td><td>Reputation or legal issue.</td><td>Written permission and content approval.</td></tr><tr><td>Scope expansion</td><td>Schedule/cost overrun.</td><td>Version 1.0 scope control and change requests.</td></tr></table>
+</section>
+<section class="section" id="ide">
+<h2>18. Master prompt for your IDE / AI coding assistant</h2>
+<p>Copy the prompt below into your IDE assistant (Cursor, Windsurf, VS Code agent or another coding environment). First place this blueprint and your downloaded 3D assets in the project workspace. Ask the IDE to inspect the repository and assets before writing application code.</p>
+<pre>You are the lead solution architect, senior full-stack engineer, UI/UX designer,
+database engineer, QA automation engineer and DevOps engineer for this project.
+
+PROJECT
+Build a production-minded, responsive commercial website for a Maharashtrian
+Paurohitya business serving Pune and Pimpri-Chinchwad, India.
+
+BUSINESS
+1. Paurohitya / Hindu ritual services with online booking and payment.
+2. Religious product ecommerce with cart, checkout, stock and order tracking.
+3. Paid online consultations with appointment scheduling.
+4. Admin portal for daily business operations.
+
+BRAND AND EXPERIENCE
+Create a premium Maharashtrian spiritual identity using a considered combination
+of traditional wada/temple motifs, saffron, maroon, antique gold and warm ivory.
+Use the supplied 3D assets where technically and legally suitable. The 3D scene
+must enhance the brand but must not obstruct navigation, content, accessibility,
+booking or checkout. Provide a static/mobile fallback, lazy loading, reduced-motion
+support and graceful WebGL failure handling.
+
+IMPORTANT DISCOVERY RULE
+The project blueprint contains confirmed decisions and provisional assumptions.
+Do not silently convert assumptions into final business rules. Create a
+CONFIGURATION.md file listing all unresolved items, including final brand name,
+service catalogue, prices, inclusions, samagri responsibility, travel radius,
+languages, consultation modes, inventory model, policies and tax settings.
+Use safe configurable defaults and mark them as requiring business-owner approval.
+
+TECHNOLOGY BASELINE
+Prefer Next.js, TypeScript, React, PostgreSQL, Prisma (or equivalent migration
+tool), and React Three Fiber / Three.js for 3D. Use a maintainable component
+architecture. Explain any material technology deviation before implementation.
+Use a managed authentication solution or secure session-based authentication.
+Keep payment, messaging and video integrations behind provider adapters.
+
+FIRST TASK: INSPECT BEFORE CODING
+1. Inspect the existing repository, package files and current implementation.
+2. List every supplied 3D asset, its format, size and intended use.
+3. Check model scale, orientation, textures, materials, complexity and licence
+   information where available. Do not claim a licence is valid if it is unknown.
+4. Recommend which assets need conversion, compression or replacement.
+5. Produce an implementation plan and architecture diagram.
+6. Identify missing decisions and ask concise questions only when a decision
+   blocks safe implementation.
+7. Do not overwrite or delete existing user files without approval.
+
+CORE MODULES
+A. Public pages: Home, About, Paurohitya Services, Service Detail, Products,
+   Product Detail, Consultation, Gallery, Testimonials, FAQ and Contact.
+B. Customer: registration/login, profile, addresses, booking history, order
+   history and consultation history.
+C. Booking: service selection, date/time, venue, customer details, service-area
+   check, availability, travel buffer, quote, temporary slot hold, advance payment,
+   confirmation, cancellation, reschedule and completion.
+D. Ecommerce: categories, product variants, SKU, cart, PIN-code/delivery check,
+   shipping, checkout, payment, order lifecycle, stock ledger, cancellation,
+   returns and refund workflow.
+E. Consultation: consultation type, fee, duration, slot availability, payment,
+   private meeting instructions/link, reminders, completion and cancellation.
+F. Admin: dashboard, calendar, bookings, customers, services, quotations,
+   products, inventory, orders, consultations, content, reports, settings,
+   roles, audit trail and notification logs.
+
+BUSINESS LOGIC
+- Enforce availability and booking conflicts on the server/database.
+- Prevent overlapping confirmed appointments and include configurable travel
+  buffers for offsite services.
+- Implement expiring slot holds during checkout.
+- Verify payment signatures and provider webhooks on the server.
+- Use idempotency to prevent duplicate payment/order/booking updates.
+- Never trust the client-side payment success redirect as proof of payment.
+- Store booking/order price snapshots so later catalogue edits do not change
+  existing commitments.
+- Maintain immutable stock movement records; do not silently edit stock totals.
+- Restrict meeting links and customer records to authorised users.
+- Store timestamps consistently and display in Asia/Kolkata.
+- Use configurable cancellation, refund, tax, shipping and advance-payment rules.
+- Collect only necessary personal information and record consent where required.
+
+DATABASE
+Design a relational PostgreSQL schema with migrations, foreign keys, indexes,
+unique constraints and seed data. Include users, roles, customers, addresses,
+services, service inclusions, availability rules, bookings, booking history,
+products, categories, variants, carts, orders, order items, inventory movements,
+consultation types, appointments, payments, refunds, notifications, content,
+media, reviews and audit logs. Document relationships and important constraints.
+
+SECURITY
+Use server-side RBAC, secure sessions/cookies, input validation, rate limiting,
+CSRF/XSS/SQL-injection protections, safe file upload validation, secret management,
+HTTPS, audit logs, backups and restore procedures. Never commit secrets.
+Do not store card numbers, CVV or UPI PIN. Add privacy/terms/refund/shipping
+content placeholders for owner/legal review. Do not expose production data in
+development or staging.
+
+UX AND ACCESSIBILITY
+Mobile-first responsive layout. Semantic HTML, keyboard navigation, visible
+focus, labels, accessible validation and appropriate contrast. Use Devanagari-
+capable typography. Keep all essential journeys usable without 3D. Provide
+loading, empty, error, success and retry states. Do not use fake buttons or
+non-functional links.
+
+QUALITY
+Create unit, integration and end-to-end tests. Cover double-booking race
+conditions, payment failure/success/webhook duplication, expired slot holds,
+cancellation/refund, stock oversell, order return, consultation scheduling,
+RBAC and mobile checkout. Add lint, type-check, build and test commands.
+No critical/high defects may remain at release.
+
+DELIVERY METHOD
+Work in phases:
+0 Discovery/configuration and asset audit.
+1 UX/UI design system.
+2 App foundation, database, auth and RBAC.
+3 Public website and 3D.
+4 Paurohitya booking and payments.
+5 Ecommerce and inventory.
+6 Consultation and notifications.
+7 Admin, analytics and content.
+8 QA, security, performance and UAT.
+9 Production deployment and hypercare.
+
+At the start of each phase:
+- State objective, tasks, dependencies and acceptance criteria.
+- Identify files to create/change.
+- Implement only that phase unless asked to proceed.
+- Run lint, type-check, tests and build.
+- Report changed files, commands/results, known issues and next steps.
+- Do not claim tests passed unless actually executed.
+
+DEPLOYMENT
+Prepare separate local, development, staging and production configurations.
+Target AWS using a suitable managed application runtime, private managed
+PostgreSQL, S3/CloudFront for media, secrets management, TLS, logging, monitoring,
+automated backups and CI/CD. Provide infrastructure-as-code only after the
+deployment design is approved. Include rollback and database restore runbooks.
+
+OUTPUTS REQUIRED
+1. Working application source code, not just mockups.
+2. README with local setup and commands.
+3. CONFIGURATION.md for unresolved business decisions.
+4. ARCHITECTURE.md and database ERD.
+5. API documentation.
+6. Asset register and 3D optimisation report.
+7. Test plan and test execution report.
+8. Deployment and rollback runbooks.
+9. Admin user guide.
+10. Known limitations and production readiness checklist.
+
+Begin by inspecting the workspace and supplied 3D assets. Return the asset
+inventory, architecture recommendation, unresolved decisions and Phase 0 plan.
+Do not start by generating a large amount of unreviewed code.</pre>
+</section>
+<section class="section" id="handover">
+<h2>19. Project handover checklist — what to prepare now</h2>
+<ul class="checklist"><li>Share the actual business/brand name and approved logo (if available).</li><li>Prepare Panditji's profile, verified experience, training/credentials and approved photographs.</li><li>Prepare final service list with duration, price, inclusions, exclusions and samagri responsibility.</li><li>Define serviceable PIN codes, travel charges and unavailable dates.</li><li>Prepare product list, SKU, price, stock quantity, images and delivery/return rules.</li><li>Define consultation types, duration, fees and delivery mode.</li><li>Confirm languages and provide Marathi/Hindi/English content or translation approval.</li><li>Collect downloaded 3D assets in one folder and retain their original source/licence information.</li><li>Confirm payment gateway merchant account and business KYC readiness.</li><li>Confirm WhatsApp Business account/provider and transactional email sender.</li><li>Approve privacy, terms, cancellation/refund and shipping policies with appropriate professional advice.</li><li>Nominate the person who will operate bookings, orders and customer queries daily.</li></ul>
+<div class="callout success"><b>Recommended next milestone:</b> Complete Discovery Round 2, then conduct a 3D asset audit and create the approved sitemap, screen wireframes and final BRD before full-stack coding begins.</div>
+</section>
+</main>
+</div>
+<footer>Development blueprint v1.0 · Prepared as an implementation guide, not a production-ready application. All commercial policies, integrations and business rules require owner approval and testing.</footer>
+</body>
+</html>

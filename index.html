@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharashtrian Paurohitya | Interactive Commercial Preview (v1.0)</title>
+  <meta name="description" content="Authentic Maharashtrian Vedic Paurohitya, Puja Samagri, and online Muhurta consultations across Pune and Pimpri-Chinchwad." />
+  <style>
+    :root {
+      --maroon-900: #4A0E1C;
+      --maroon-700: #6D162B;
+      --saffron-600: #D95D00;
+      --saffron-500: #F07113;
+      --gold-600: #9A7422;
+      --gold-300: #DFC17B;
+      --ivory-50: #FCF9F2;
+      --ivory-100: #F5EFE1;
+      --brown-800: #3E2723;
+      --charcoal-900: #1C1917;
+      --charcoal-600: #57534E;
+      --green-700: #1B6B3A;
+      --green-50: #ECFDF3;
+      --red-700: #B91C1C;
+      --red-50: #FEF2F2;
+      --shadow-wada: 0 10px 28px -8px rgba(74, 14, 28, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--ivory-50);
+      color: var(--charcoal-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: Georgia, "Noto Serif Devanagari", "Times New Roman", serif;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--maroon-900);
+      color: var(--ivory-50);
+      border-bottom: 2px solid var(--gold-600);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron-600), var(--gold-300));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--maroon-900);
+      font-size: 1.1rem;
+    }
+    .brand-title { font-size: 1.1rem; font-weight: 700; color: var(--gold-300); line-height: 1.2; }
+    .brand-sub { font-size: 0.72rem; color: rgba(252, 249, 242, 0.75); }
+
+    nav { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ivory-50);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-btn:hover { background: rgba(223, 193, 123, 0.14); color: var(--gold-300); }
+    .nav-btn.active { background: var(--maroon-700); border-color: var(--gold-600); color: var(--gold-300); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .lang-select {
+      background: var(--maroon-700);
+      color: var(--ivory-50);
+      border: 1px solid var(--gold-600);
+      border-radius: 6px;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .cart-btn {
+      background: var(--saffron-600);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .cart-btn:hover { background: var(--saffron-500); }
+
+    /* Sections */
+    main { flex: 1; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 2.25rem 1.25rem; }
+
+    /* Hero 3D Wada */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      background: var(--maroon-900);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      border-bottom: 3px solid var(--gold-600);
+    }
+    #wadaCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(74, 14, 28, 0.92) 0%, rgba(74, 14, 28, 0.72) 52%, rgba(74, 14, 28, 0.22) 100%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+      color: var(--ivory-50);
+    }
+    .hero-inner { max-width: 600px; }
+    .badge {
+      display: inline-block;
+      border: 1px solid rgba(223, 193, 123, 0.6);
+      background: rgba(74, 14, 28, 0.75);
+      color: var(--gold-300);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { font-size: 1.02rem; color: rgba(252, 249, 242, 0.9); margin-bottom: 1.6rem; }
+    .btn-row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--saffron-600); color: #fff; }
+    .btn-primary:hover { background: var(--saffron-500); }
+    .btn-maroon { background: var(--maroon-700); color: var(--ivory-50); }
+    .btn-maroon:hover { background: var(--maroon-900); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--gold-300); color: var(--gold-300); }
+    .btn-outline:hover { background: rgba(223, 193, 123, 0.14); }
+    .btn-outline-dark { background: transparent; border: 1.5px solid var(--gold-600); color: var(--maroon-900); }
+    .btn-outline-dark:hover { background: var(--ivory-100); }
+    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.82rem; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .hero-controls {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.25rem;
+      z-index: 3;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .pill-toggle {
+      background: rgba(28, 25, 23, 0.72);
+      color: var(--gold-300);
+      border: 1px solid rgba(223, 193, 123, 0.45);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Grids & Cards */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: 1.85rem; color: var(--maroon-900); }
+    .section-head p { color: var(--charcoal-600); font-size: 0.92rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+
+    .card {
+      background: #fff;
+      border: 1px solid rgba(154, 116, 34, 0.24);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-wada);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-600);
+    }
+    .card h3 { font-size: 1.15rem; color: var(--maroon-900); margin: 0.35rem 0; }
+    .card-meta { font-size: 0.85rem; color: var(--charcoal-600); margin-bottom: 0.8rem; }
+    .card-footer {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--ivory-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .price { font-size: 1.1rem; font-weight: 700; color: var(--maroon-700); }
+    .stock-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+    .stock-ok { background: var(--green-50); color: var(--green-700); }
+    .stock-low { background: #FFFBEB; color: #B45309; }
+    .stock-out { background: var(--red-50); color: var(--red-700); }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--ivory-100);
+      border-bottom: 1px solid rgba(154, 116, 34, 0.2);
+      padding: 1.25rem;
+    }
+    .trust-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brown-800);
+    }
+
+    /* Forms & Wizard */
+    .stepper {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .step-pill {
+      flex: 1;
+      min-width: 140px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      background: var(--ivory-100);
+      color: var(--charcoal-600);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid rgba(154, 116, 34, 0.2);
+    }
+    .step-pill.active { background: var(--maroon-700); color: var(--ivory-50); border-color: var(--maroon-900); }
+    .step-pill.done { background: var(--green-50); color: var(--green-700); border-color: var(--green-700); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .field label { font-size: 0.84rem; font-weight: 600; color: var(--brown-800); }
+    .field input, .field select, .field textarea {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid rgba(62, 39, 35, 0.28);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      font-family: inherit;
+    }
+    .slot-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+    .slot-btn {
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--gold-600);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--maroon-900);
+    }
+    .slot-btn.selected { background: var(--maroon-700); color: #fff; border-color: var(--maroon-900); }
+    .slot-btn.booked {
+      background: #f3f4f6;
+      color: #9ca3af;
+      border-color: #d1d5db;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .summary-box {
+      background: var(--ivory-100);
+      border: 1px solid rgba(154, 116, 34, 0.35);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.55rem; font-size: 0.92rem; }
+    .summary-total {
+      border-top: 1px dashed var(--gold-600);
+      padding-top: 0.65rem;
+      margin-top: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--maroon-900);
+    }
+    .timer-banner {
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    /* Admin Table */
+    .kpi-card {
+      background: #fff;
+      border-left: 4px solid var(--saffron-600);
+      border-radius: 10px;
+      padding: 1.15rem;
+      box-shadow: var(--shadow-wada);
+    }
+    .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--charcoal-600); font-weight: 600; }
+    .kpi-val { font-size: 1.65rem; font-weight: 700; color: var(--maroon-900); margin-top: 0.25rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.75rem 0.65rem; border-bottom: 1px solid var(--ivory-100); }
+    th { color: var(--charcoal-600); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.55);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      background: var(--ivory-50);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 1.35rem;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22);
+    }
+    .drawer-body { flex: 1; overflow-y: auto; margin: 1rem 0; }
+    .cart-item {
+      background: #fff;
+      border: 1px solid rgba(154, 116, 34, 0.2);
+      border-radius: 8px;
+      padding: 0.8rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--maroon-900);
+      color: var(--ivory-50);
+      border: 1px solid var(--gold-300);
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      z-index: 80;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    footer {
+      background: var(--maroon-900);
+      color: rgba(252, 249, 242, 0.82);
+      padding: 1.75rem 1.25rem;
+      font-size: 0.84rem;
+      border-top: 2px solid var(--gold-600);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand" onclick="switchView('home')">
+      <div class="brand-icon">ॐ</div>
+      <div>
+        <div class="brand-title" data-i18n="brandTitle">Maharashtrian Paurohitya</div>
+        <div class="brand-sub">Pune &amp; Pimpri-Chinchwad • Vedic Services</div>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" data-view="home" onclick="switchView('home')" data-i18n="navHome">Home</button>
+      <button class="nav-btn" data-view="book" onclick="switchView('book')" data-i18n="navBook">Book Puja</button>
+      <button class="nav-btn" data-view="shop" onclick="switchView('shop')" data-i18n="navShop">Puja Samagri</button>
+      <button class="nav-btn" data-view="consult" onclick="switchView('consult')" data-i18n="navConsult">Consultations</button>
+      <button class="nav-btn" data-view="admin" onclick="switchView('admin')" data-i18n="navAdmin">Admin KPIs</button>
+    </nav>
+
+    <div class="header-actions">
+      <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
+        <option value="en">English</option>
+        <option value="mr">मराठी</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+      <button class="cart-btn" onclick="toggleCart(true)">
+        🛒 <span data-i18n="cart">Cart</span> (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
+  <section id="view-home" class="view active">
+    <div class="hero" id="heroContainer">
+      <canvas id="wadaCanvas"></canvas>
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="hero-inner">
+          <span class="badge" data-i18n="heroBadge">Pune &amp; PCMC • Traditional Maharashtrian Wada Parampara</span>
+          <h1 data-i18n="heroTitle">Authentic Vedic Paurohitya with Modern Transparency</h1>
+          <p data-i18n="heroSubtitle">
+            Book experienced Maharashtrian Panditji for Griha Pravesh, Vastu Shanti, Satyanarayan &amp; Sanskar Vidhis—complete with verified Puja Samagri and private online Muhurta consultations.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="switchView('book')" data-i18n="ctaBook">Book a Puja</button>
+            <button class="btn btn-outline" onclick="switchView('shop')" data-i18n="ctaShop">Explore Puja Samagri</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button class="pill-toggle" id="motionToggleBtn" onclick="toggleMotion()">✨ 3D Wada Live (Click for Static Fallback)</button>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-grid">
+        <div>🪔 Traditional Maharashtrian Vedic Parampara</div>
+        <div>📍 Serving Pune &amp; PCMC (Travel Buffers Included)</div>
+        <div>📦 Certified Pure Puja Samagri Kits</div>
+        <div>🔒 Verified Razorpay Payments &amp; Receipts</div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="popularPujas">Popular Paurohitya Services</h2>
+          <p>Transparent Dakshina, optional Samagri kits, and guaranteed slot locking.</p>
+        </div>
+        <button class="btn btn-outline-dark btn-sm" onclick="switchView('book')">Open Booking Wizard →</button>
+      </div>
+      <div class="grid-4" id="homeServicesGrid"></div>
+    </div>
+
+    <div class="container" style="padding-top: 0;">
+      <div class="section-head">
+        <div>
+          <h2>Featured Puja Samagri</h2>
+          <p>Curated Maharashtrian ritual kits delivered across Pune, PCMC &amp; Pan-India.</p>
+        </div>
+        <button class="btn btn-outline-dark btn-sm" onclick="switchView('shop')">View Full Store →</button>
+      </div>
+      <div class="grid-4" id="homeProductsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: PUJA BOOKING WIZARD ==================== -->
+  <section id="view-book" class="view">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Online Paurohitya Booking Engine</h2>
+          <p>Server-validated travel buffers, double-booking prevention, and 15-minute slot hold.</p>
+        </div>
+      </div>
+
+      <div class="stepper">
+        <div class="step-pill active" id="stepPill1">1. Select Puja &amp; Samagri</div>
+        <div class="step-pill" id="stepPill2">2. Pune/PCMC Date &amp; Slot</div>
+        <div class="step-pill" id="stepPill3">3. Ceremony Details</div>
+        <div class="step-pill" id="stepPill4">4. Hold &amp; Advance Pay</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <!-- Step 1 -->
+          <div id="bookStep1">
+            <h3>Step 1: Choose Paurohitya Service</h3>
+            <div class="field" style="margin-top: 1rem;">
+              <label for="bookServiceSelect">Puja / Sanskar Service</label>
+              <select id="bookServiceSelect" onchange="updateBookingSummary()"></select>
+            </div>
+            <div class="field">
+              <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                <input type="checkbox" id="bookIncludeSamagri" checked onchange="updateBookingSummary()" />
+                Include Complete Verified Puja Samagri Kit
+              </label>
+            </div>
+            <button class="btn btn-maroon" onclick="goBookingStep(2)">Continue to Date &amp; Slot →</button>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="bookStep2" style="display:none;">
+            <h3>Step 2: Pune/PCMC Locality &amp; Slot</h3>
+            <div class="form-grid" style="margin-top: 1rem;">
+              <div class="field">
+                <label for="bookLocality">Locality (Applies Travel Buffer)</label>
+                <select id="bookLocality" onchange="renderSlots()">
+                  <option value="Kothrud (45m buffer)">Kothrud / Karve Nagar (45m travel buffer)</option>
+                  <option value="Baner (60m buffer)">Baner / Balewadi / Wakad (60m travel buffer)</option>
+                  <option value="Chinchwad (60m buffer)">Chinchwad / Nigdi / PCMC (60m travel buffer)</option>
+                  <option value="Hadapsar (60m buffer)">Hadapsar / Magarpatta (60m travel buffer)</option>
+                  <option value="Viman Nagar (60m buffer)">Viman Nagar / Kharadi (60m travel buffer)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bookDate">Preferred Date</label>
+                <input type="date" id="bookDate" onchange="renderSlots()" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Available Time Slots (Crossed-out slots are locked by DB GIST constraint)</label>
+              <div class="slot-grid" id="bookingSlotsGrid"></div>
+            </div>
+            <div class="btn-row" style="margin-top:1rem;">
+              <button class="btn btn-outline-dark" onclick="goBookingStep(1)">← Back</button>
+              <button class="btn btn-maroon" onclick="goBookingStep(3)">Continue to Details →</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="bookStep3" style="display:none;">
+            <h3>Step 3: Yajman (Customer) &amp; Ceremony Address</h3>
+            <div class="form-grid" style="margin-top: 1rem;">
+              <div class="field">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" placeholder="e.g., Kulkarni Family" value="Aarav Deshmukh" />
+              </div>
+              <div class="field">
+                <label for="custPhone">WhatsApp Mobile *</label>
+                <input type="tel" id="custPhone" placeholder="+91 98XXXXXXXX" value="+91 9822001122" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="custAddress">Full Pune/PCMC Ceremony Address *</label>
+              <input type="text" id="custAddress" value="Flat 402, Sahyadri Residency, Kothrud, Pune 411038" />
+            </div>
+            <div class="field">
+              <label for="custNotes">Gotra / Special Notes (Optional)</label>
+              <textarea id="custNotes" rows="2" placeholder="Optional family tradition notes..."></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-outline-dark" onclick="goBookingStep(2)">← Back</button>
+              <button class="btn btn-primary" onclick="createHoldAndGoStep4()">Lock Slot (15-Min Hold) →</button>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div id="bookStep4" style="display:none;">
+            <h3>Step 4: Confirm &amp; Pay Advance</h3>
+            <div class="timer-banner" id="holdTimerBanner">
+              ⏳ Temporary Slot Hold Active — Expires in <span id="holdCountdown">15:00</span>
+            </div>
+            <p class="card-meta">
+              Your slot is temporarily reserved in PostgreSQL. Complete the 30% advance payment via Razorpay to confirm Panditji's schedule and receive WhatsApp/Email confirmation.
+            </p>
+            <div class="btn-row" style="margin-top: 1rem;">
+              <button class="btn btn-primary" onclick="confirmBookingPayment()">💳 Simulate Razorpay Advance Payment</button>
+              <button class="btn btn-outline-dark" onclick="goBookingStep(1)">Cancel Hold</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Server-Style Summary -->
+        <div class="summary-box">
+          <h3 style="margin-bottom: 1rem; color: var(--maroon-900);">Dakshina &amp; Slot Summary</h3>
+          <div id="bookingSummaryBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: PUJA SAMAGRI SHOP ==================== -->
+  <section id="view-shop" class="view">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Religious Ecommerce &amp; Puja Samagri</h2>
+          <p>Atomic inventory protection prevents overselling. Free shipping across India on orders ≥ ₹1,500.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline-dark btn-sm" onclick="filterShop('ALL')">All</button>
+          <button class="btn btn-outline-dark btn-sm" onclick="filterShop('Puja Kits')">Puja Kits</button>
+          <button class="btn btn-outline-dark btn-sm" onclick="filterShop('Brass & Copper')">Brass &amp; Copper</button>
+          <button class="btn btn-outline-dark btn-sm" onclick="filterShop('Havan Samagri')">Havan Samagri</button>
+        </div>
+      </div>
+      <div class="grid-4" id="shopProductsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: ONLINE CONSULTATIONS ==================== -->
+  <section id="view-consult" class="view">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Online Vedic &amp; Muhurta Consultations</h2>
+          <p>Private 1-on-1 video sessions. Meeting link is encrypted and revealed only after payment verification.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" id="consultTypesGrid"></div>
+
+      <div class="card" style="margin-top: 1.5rem;" id="consultBookingCard">
+        <h3>Confirmed Consultation Sessions</h3>
+        <p class="card-meta">Private meeting links appear below once payment is verified.</p>
+        <div id="confirmedConsultationsList" style="margin-top: 0.75rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 5: ADMIN DASHBOARD ==================== -->
+  <section id="view-admin" class="view">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Executive Admin Dashboard (RBAC Protected)</h2>
+          <p>Live KPIs synchronized with your bookings, orders, and consultations in this preview.</p>
+        </div>
+        <button class="btn btn-maroon btn-sm" onclick="exportAdminCSV()">⬇ Export Monthly CSV Report</button>
+      </div>
+
+      <div class="grid-4" id="adminKpiGrid" style="margin-bottom: 1.75rem;"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom: 0.75rem;">Upcoming Confirmed Pujas</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Ref #</th><th>Service</th><th>Yajman / Locality</th><th>Slot</th><th>Balance</th></tr>
+              </thead>
+              <tbody id="adminBookingsTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 0.75rem;">Inventory &amp; Low-Stock Alerts</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>SKU</th><th>Product</th><th>Stock</th><th>Action</th></tr>
+              </thead>
+              <tbody id="adminInventoryTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Slide-Over Cart Drawer -->
+<div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this) toggleCart(false)">
+  <div class="drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="color:var(--maroon-900);">Your Samagri Cart</h3>
+      <button class="btn btn-outline-dark btn-sm" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsList"></div>
+    <div class="summary-box">
+      <div class="field" style="margin-bottom:0.65rem;">
+        <label for="checkoutPincode">Delivery Pincode (Pune/PCMC 411xxx = ₹60, Other = ₹110)</label>
+        <input type="text" id="checkoutPincode" value="411038" maxlength="6" oninput="renderCart()" />
+      </div>
+      <div id="cartTotals"></div>
+      <button class="btn btn-primary" style="width:100%; margin-top:0.75rem;" id="checkoutBtn" onclick="checkoutCart()">
+        💳 Pay via Razorpay &amp; Place Order
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  Maharashtrian Paurohitya Commercial Platform • v1.0 Interactive Preview • Pune &amp; Pimpri-Chinchwad, Maharashtra • Development Placeholder Data
+</footer>
+
+<script>
+  const I18N = {
+    en: {
+      brandTitle: "Maharashtrian Paurohitya",
+      navHome: "Home", navBook: "Book Puja", navShop: "Puja Samagri", navConsult: "Consultations", navAdmin: "Admin KPIs",
+      cart: "Cart",
+      heroBadge: "Pune & PCMC • Traditional Maharashtrian Wada Parampara",
+      heroTitle: "Authentic Vedic Paurohitya with Modern Transparency",
+      heroSubtitle: "Book experienced Maharashtrian Panditji for Griha Pravesh, Vastu Shanti, Satyanarayan & Sanskar Vidhis—complete with verified Puja Samagri and private online Muhurta consultations.",
+      ctaBook: "Book a Puja", ctaShop: "Explore Puja Samagri",
+      popularPujas: "Popular Paurohitya Services"
+    },
+    mr: {
+      brandTitle: "महाराष्ट्रीयन पौरोहित्य",
+      navHome: "मुख्यपृष्ठ", navBook: "पूजा बुक करा", navShop: "पूजा साहित्य", navConsult: "सल्लामसलत", navAdmin: "अ‍ॅडमिन डॅशबोर्ड",
+      cart: "कार्ट",
+      heroBadge: "पुणे आणि पिंपरी-चिंचवड • पारंपारिक वैदिक पौरोहित्य",
+      heroTitle: "शुद्ध वैदिक परंपरा, आधुनिक व पारदर्शक सेवेसह",
+      heroSubtitle: "गृहप्रवेश, वास्तुशांती, सत्यनारायण व सर्व संस्कार विधींसाठी अनुभवी महाराष्ट्रीयन पंडितजी, प्रमाणित पूजा साहित्य आणि ऑनलाईन मुहूर्त मार्गदर्शन.",
+      ctaBook: "पूजा बुक करा", ctaShop: "पूजा साहित्य पहा",
+      popularPujas: "लोकप्रिय पौरोहित्य सेवा"
+    },
+    hi: {
+      brandTitle: "महाराष्ट्रीयन पौरोहित्य",
+      navHome: "होम", navBook: "पूजा बुक करें", navShop: "पूजा सामग्री", navConsult: "परामर्श", navAdmin: "एडमिन डैशबोर्ड",
+      cart: "कार्ट",
+      heroBadge: "पुणे और पिंपरी-चिंचवड • पारंपरिक वैदिक पौरोहित्य",
+      heroTitle: "शुद्ध वैदिक परंपरा, आधुनिक और पारदर्शी सेवा के साथ",
+      heroSubtitle: "गृह प्रवेश, वास्तु शांति, सत्यनारायण और संस्कार विधियों के लिए अनुभवी पंडितजी, प्रमाणित पूजा सामग्री और ऑनलाइन मुहूर्त परामर्श।",
+      ctaBook: "पूजा बुक करें", ctaShop: "पूजा सामग्री देखें",
+      popularPujas: "लोकप्रिय पौरोहित्य सेवाएं"
+    }
+  };
+
+  function setLanguage(lang) {
+    const dict = I18N[lang] || I18N.en;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    showToast("Language switched to " + (lang === "mr" ? "मराठी" : lang === "hi" ? "हिन्दी" : "English"));
+  }
+
+  const state = {
+    services: [
+      { id: "svc-1", name: "Griha Pravesh & Vastu Shanti", category: "Vastu & Griha", duration: 180, basePrice: 5100, samagriPrice: 2100 },
+      { id: "svc-2", name: "Shri Satyanarayan Mahapuja", category: "Shanti & Vrat", duration: 120, basePrice: 2500, samagriPrice: 950 },
+      { id: "svc-3", name: "Namkaran (Barse) Sanskar", category: "Sanskar Vidhi", duration: 90, basePrice: 2100, samagriPrice: 750 },
+      { id: "svc-4", name: "Office / Business Udghatan Puja", category: "Commercial", duration: 90, basePrice: 3100, samagriPrice: 1200 }
+    ],
+    products: [
+      { sku: "KIT-SATYA-STD", name: "Satyanarayan Samagri Kit", category: "Puja Kits", variant: "Standard Kit", price: 850, stock: 12 },
+      { sku: "KIT-GRIHA-PREM", name: "Griha Pravesh Complete Kit", category: "Puja Kits", variant: "With Copper Kalash", price: 2100, stock: 4 },
+      { sku: "BRS-SAMAI-10", name: "Traditional Brass Samai Lamp", category: "Brass & Copper", variant: "10-inch Heavy Brass", price: 1650, stock: 3 },
+      { sku: "HVN-PURE-1KG", name: "Pure Vedic Havan Samagri", category: "Havan Samagri", variant: "1 kg Sealed Pack", price: 480, stock: 18 }
+    ],
+    consultations: [
+      { id: "con-1", name: "Muhurta & Auspicious Date Selection", duration: 15, fee: 351, desc: "Griha Pravesh, vehicle, or business Muhurta guidance." },
+      { id: "con-2", name: "Vedic Vidhi & Samagri Planning", duration: 30, fee: 501, desc: "Detailed ritual walkthrough for upcoming family ceremonies." },
+      { id: "con-3", name: "Vastu & Shanti Consultation", duration: 45, fee: 901, desc: "In-depth traditional Maharashtrian Vastu & Shanti remedies." }
+    ],
+    bookings: [
+      { ref: "PUJA-2026-1042", service: "Griha Pravesh & Vastu Shanti", customer: "Joshi Family", locality: "Baner", date: "2026-12-26", slot: "07:00 AM", total: 7200, paid: 2160, balance: 5040, status: "CONFIRMED" },
+      { ref: "PUJA-2026-1043", service: "Shri Satyanarayan Mahapuja", customer: "Patil Family", locality: "Chinchwad", date: "2026-12-27", slot: "10:30 AM", total: 3450, paid: 1035, balance: 2415, status: "CONFIRMED" }
+    ],
+    bookedConsultations: [],
+    cart: [],
+    ordersRevenue: 4350,
+    consultationRevenue: 1002,
+    shopFilter: "ALL",
+    selectedSlot: "07:00 AM",
+    holdInterval: null
+  };
+
+  function switchView(viewId) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + viewId).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-view") === viewId);
+    });
+    if (viewId === "admin") renderAdmin();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.display = "none"; }, 3200);
+  }
+
+  let motionEnabled = true;
+  let pointerX = 0, pointerY = 0;
+
+  function toggleMotion() {
+    motionEnabled = !motionEnabled;
+    document.getElementById("motionToggleBtn").textContent = motionEnabled
+      ? "✨ 3D Wada Live (Click for Static Fallback)"
+      : "🖼️ Static Poster Fallback Active (Click for 3D)";
+    drawWadaHero(0);
+  }
+
+  const canvas = document.getElementById("wadaCanvas");
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width * window.devicePixelRatio;
+    canvas.height = rect.height * window.devicePixelRatio;
+    ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+  }
+  window.addEventListener("resize", resizeCanvas);
+  document.getElementById("heroContainer").addEventListener("mousemove", (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    pointerX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    pointerY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+  });
+
+  function drawWadaHero(t) {
+    const w = canvas.width / window.devicePixelRatio;
+    const h = canvas.height / window.devicePixelRatio;
+    const px = motionEnabled ? pointerX * 14 : 0;
+    const py = motionEnabled ? pointerY * 6 : 0;
+
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#380914");
+    bg.addColorStop(0.55, "#5A1324");
+    bg.addColorStop(1, "#2A1510");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const archX = w * 0.72 + px * 0.6;
+    const archY = h * 0.52 + py * 0.5;
+    ctx.save();
+    ctx.strokeStyle = "rgba(223, 193, 123, 0.35)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(archX, archY - 20, Math.min(w, h) * 0.32, Math.PI, 0);
+    ctx.lineTo(archX + Math.min(w, h) * 0.32, h);
+    ctx.moveTo(archX - Math.min(w, h) * 0.32, archY - 20);
+    ctx.lineTo(archX - Math.min(w, h) * 0.32, h);
+    ctx.stroke();
+
+    const lampX = w * 0.76 + px * 1.1;
+    const lampBaseY = h * 0.86 + py * 0.8;
+    const flicker = motionEnabled ? Math.sin(t * 0.008) * 6 + Math.cos(t * 0.015) * 3 : 0;
+
+    const glow = ctx.createRadialGradient(lampX, lampBaseY - 155, 8, lampX, lampBaseY - 155, 170 + flicker);
+    glow.addColorStop(0, "rgba(255, 196, 86, 0.78)");
+    glow.addColorStop(0.35, "rgba(240, 113, 19, 0.28)");
+    glow.addColorStop(1, "rgba(240, 113, 19, 0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(lampX, lampBaseY - 155, 180, 0, Math.PI * 2);
+    ctx.fill();
+
+    const brass = ctx.createLinearGradient(lampX - 25, 0, lampX + 25, 0);
+    brass.addColorStop(0, "#7C5B18");
+    brass.addColorStop(0.5, "#F2D58C");
+    brass.addColorStop(1, "#6E4E12");
+    ctx.fillStyle = brass;
+    ctx.fillRect(lampX - 4, lampBaseY - 140, 8, 130);
+    ctx.beginPath();
+    ctx.ellipse(lampX, lampBaseY - 6, 36, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(lampX, lampBaseY - 140, 28, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#FFF3B0";
+    ctx.beginPath();
+    ctx.moveTo(lampX, lampBaseY - 178 - (flicker * 0.4));
+    ctx.quadraticCurveTo(lampX + 12, lampBaseY - 154, lampX, lampBaseY - 143);
+    ctx.quadraticCurveTo(lampX - 12, lampBaseY - 154, lampX, lampBaseY - 178 - (flicker * 0.4));
+    ctx.fill();
+
+    for (let i = 0; i < 14; i++) {
+      const mx = (w * 0.55) + ((i * 53) % (w * 0.42)) + px * 0.4;
+      const my = h - (((t * 0.025 + i * 67) % h));
+      ctx.fillStyle = "rgba(223, 193, 123, 0.35)";
+      ctx.beginPath();
+      ctx.arc(mx, motionEnabled ? my : (i * 39) % h, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    if (motionEnabled) requestAnimationFrame(drawWadaHero);
+  }
+
+  function renderHome() {
+    document.getElementById("homeServicesGrid").innerHTML = state.services.map(s => `
+      <div class="card">
+        <div>
+          <span class="card-tag">${s.category}</span>
+          <h3>${s.name}</h3>
+          <p class="card-meta">Duration: ${s.duration} mins • Optional Samagri (+₹${s.samagriPrice.toLocaleString("en-IN")})</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹${s.basePrice.toLocaleString("en-IN")}</span>
+          <button class="btn btn-maroon btn-sm" onclick="startBookingFor('${s.id}')">Book Puja</button>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("homeProductsGrid").innerHTML = state.products.map(p => renderProductCard(p)).join("");
+  }
+
+  function renderProductCard(p) {
+    const stockClass = p.stock === 0 ? "stock-out" : p.stock <= 5 ? "stock-low" : "stock-ok";
+    const stockText = p.stock === 0 ? "Out of Stock" : p.stock <= 5 ? `Low Stock (${p.stock} left)` : `In Stock (${p.stock})`;
+    return `
+      <div class="card">
+        <div>
+          <span class="card-tag">${p.category}</span>
+          <h3>${p.name}</h3>
+          <p class="card-meta">${p.variant} • SKU: ${p.sku}</p>
+          <span class="stock-badge ${stockClass}">${stockText}</span>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹${p.price.toLocaleString("en-IN")}</span>
+          <button class="btn btn-primary btn-sm" ${p.stock === 0 ? "disabled" : ""} onclick="addToCart('${p.sku}')">
+            ${p.stock === 0 ? "Sold Out" : "+ Add to Cart"}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function filterShop(cat) {
+    state.shopFilter = cat;
+    renderShop();
+  }
+
+  function renderShop() {
+    const items = state.shopFilter === "ALL"
+      ? state.products
+      : state.products.filter(p => p.category === state.shopFilter);
+    document.getElementById("shopProductsGrid").innerHTML = items.map(renderProductCard).join("");
+  }
+
+  function initBookingWizard() {
+    const sel = document.getElementById("bookServiceSelect");
+    sel.innerHTML = state.services.map(s => `<option value="${s.id}">${s.name} (₹${s.basePrice.toLocaleString("en-IN")})</option>`).join("");
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+    document.getElementById("bookDate").value = tomorrow;
+    updateBookingSummary();
+    renderSlots();
+  }
+
+  function startBookingFor(serviceId) {
+    document.getElementById("bookServiceSelect").value = serviceId;
+    updateBookingSummary();
+    goBookingStep(1);
+    switchView("book");
+  }
+
+  function getSelectedService() {
+    const id = document.getElementById("bookServiceSelect").value;
+    return state.services.find(s => s.id === id) || state.services[0];
+  }
+
+  function updateBookingSummary() {
+    const s = getSelectedService();
+    const incSamagri = document.getElementById("bookIncludeSamagri").checked;
+    const samagri = incSamagri ? s.samagriPrice : 0;
+    const total = s.basePrice + samagri;
+    const advance = Math.round(total * 0.30);
+    const balance = total - advance;
+
+    document.getElementById("bookingSummaryBody").innerHTML = `
+      <div class="summary-row"><span>Service</span><strong>${s.name}</strong></div>
+      <div class="summary-row"><span>Duration</span><span>${s.duration} mins + Travel Buffer</span></div>
+      <div class="summary-row"><span>Selected Slot</span><span>${document.getElementById("bookDate").value || "TBD"} • ${state.selectedSlot}</span></div>
+      <div class="summary-row"><span>Dakshina</span><span>₹${s.basePrice.toLocaleString("en-IN")}</span></div>
+      <div class="summary-row"><span>Puja Samagri</span><span>₹${samagri.toLocaleString("en-IN")}</span></div>
+      <div class="summary-row summary-total"><span>Total Amount</span><span>₹${total.toLocaleString("en-IN")}</span></div>
+      <div class="summary-row" style="color:var(--saffron-600); font-weight:700;"><span>30% Advance Due Now</span><span>₹${advance.toLocaleString("en-IN")}</span></div>
+      <div class="summary-row"><span>Balance After Puja</span><span>₹${balance.toLocaleString("en-IN")}</span></div>
+    `;
+  }
+
+  function renderSlots() {
+    const dateVal = document.getElementById("bookDate").value;
+    const slots = ["07:00 AM", "10:30 AM", "02:30 PM", "05:30 PM"];
+    const bookedSlotsForDate = state.bookings.filter(b => b.date === dateVal).map(b => b.slot);
+
+    document.getElementById("bookingSlotsGrid").innerHTML = slots.map(slot => {
+      const isBooked = bookedSlotsForDate.includes(slot);
+      const isSel = state.selectedSlot === slot && !isBooked;
+      return `<button type="button" class="slot-btn ${isBooked ? "booked" : isSel ? "selected" : ""}"
+        ${isBooked ? "disabled" : ""} onclick="selectSlot('${slot}')">${slot} ${isBooked ? "(Booked)" : ""}</button>`;
+    }).join("");
+    updateBookingSummary();
+  }
+
+  function selectSlot(slot) {
+    state.selectedSlot = slot;
+    renderSlots();
+  }
+
+  function goBookingStep(step) {
+    [1, 2, 3, 4].forEach(n => {
+      document.getElementById("bookStep" + n).style.display = n === step ? "block" : "none";
+      const pill = document.getElementById("stepPill" + n);
+      pill.classList.remove("active", "done");
+      if (n < step) pill.classList.add("done");
+      if (n === step) pill.classList.add("active");
+    });
+    if (step !== 4 && state.holdInterval) clearInterval(state.holdInterval);
+  }
+
+  function createHoldAndGoStep4() {
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    if (!name || !phone) {
+      showToast("Please enter customer name and WhatsApp mobile number.");
+      return;
+    }
+    goBookingStep(4);
+    let secs = 15 * 60;
+    clearInterval(state.holdInterval);
+    state.holdInterval = setInterval(() => {
+      secs--;
+      const m = String(Math.floor(secs / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      document.getElementById("holdCountdown").textContent = `${m}:${s}`;
+      if (secs <= 0) clearInterval(state.holdInterval);
+    }, 1000);
+    showToast("15-minute slot HOLD created in database.");
+  }
+
+  function confirmBookingPayment() {
+    const s = getSelectedService();
+    const incSamagri = document.getElementById("bookIncludeSamagri").checked;
+    const total = s.basePrice + (incSamagri ? s.samagriPrice : 0);
+    const advance = Math.round(total * 0.30);
+    const ref = "PUJA-2026-" + Math.floor(2000 + Math.random() * 7999);
+
+    state.bookings.unshift({
+      ref,
+      service: s.name,
+      customer: document.getElementById("custName").value.trim(),
+      locality: document.getElementById("bookLocality").value.split(" ")[0],
+      date: document.getElementById("bookDate").value,
+      slot: state.selectedSlot,
+      total,
+      paid: advance,
+      balance: total - advance,
+      status: "CONFIRMED"
+    });
+
+    clearInterval(state.holdInterval);
+    renderSlots();
+    goBookingStep(1);
+    showToast(`✅ Booking ${ref} Confirmed! Advance ₹${advance} verified. Check Admin KPIs.`);
+  }
+
+  function toggleCart(open) {
+    document.getElementById("cartBackdrop").classList.toggle("open", open);
+    if (open) renderCart();
+  }
+
+  function addToCart(sku) {
+    const prod = state.products.find(p => p.sku === sku);
+    if (!prod || prod.stock <= 0) return;
+
+    const existing = state.cart.find(c => c.sku === sku);
+    if (existing) {
+      if (existing.qty >= prod.stock) {
+        showToast(`Overselling prevented: Only ${prod.stock} unit(s) available.`);
+        return;
+      }
+      existing.qty++;
+    } else {
+      state.cart.push({ sku, qty: 1 });
+    }
+    updateCartBadge();
+    showToast(`Added ${prod.name} to cart.`);
+  }
+
+  function updateCartQty(sku, delta) {
+    const prod = state.products.find(p => p.sku === sku);
+    const item = state.cart.find(c => c.sku === sku);
+    if (!item || !prod) return;
+    const next = item.qty + delta;
+    if (next <= 0) {
+      state.cart = state.cart.filter(c => c.sku !== sku);
+    } else if (next > prod.stock) {
+      showToast(`Only ${prod.stock} unit(s) in stock.`);
+      return;
+    } else {
+      item.qty = next;
+    }
+    updateCartBadge();
+    renderCart();
+  }
+
+  function updateCartBadge() {
+    document.getElementById("cartCount").textContent = state.cart.reduce((sum, i) => sum + i.qty, 0);
+  }
+
+  function renderCart() {
+    const list = document.getElementById("cartItemsList");
+    const totals = document.getElementById("cartTotals");
+    const btn = document.getElementById("checkoutBtn");
+
+    if (state.cart.length === 0) {
+      list.innerHTML = `<p class="card-meta">Your Puja Samagri cart is empty.</p>`;
+      totals.innerHTML = "";
+      btn.disabled = true;
+      return;
+    }
+    btn.disabled = false;
+
+    let subtotal = 0;
+    list.innerHTML = state.cart.map(c => {
+      const p = state.products.find(x => x.sku === c.sku);
+      subtotal += p.price * c.qty;
+      return `
+        <div class="cart-item">
+          <div>
+            <strong style="font-size:0.9rem; color:var(--maroon-900);">${p.name}</strong>
+            <div style="font-size:0.78rem; color:var(--charcoal-600);">₹${p.price} × ${c.qty}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <button class="btn btn-outline-dark btn-sm" onclick="updateCartQty('${c.sku}', -1)">−</button>
+            <strong>${c.qty}</strong>
+            <button class="btn btn-outline-dark btn-sm" onclick="updateCartQty('${c.sku}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const pin = document.getElementById("checkoutPincode").value.trim();
+    const isPune = pin.startsWith("411") || pin.startsWith("412");
+    const shipping = subtotal >= 1500 ? 0 : (isPune ? 60 : 110);
+    const grand = subtotal + shipping;
+
+    totals.innerHTML = `
+      <div class="summary-row"><span>Subtotal</span><span>₹${subtotal.toLocaleString("en-IN")}</span></div>
+      <div class="summary-row"><span>Shipping (${shipping === 0 ? "Free ≥ ₹1500" : isPune ? "Pune/PCMC" : "Pan-India"})</span><span>₹${shipping}</span></div>
+      <div class="summary-row summary-total"><span>Total Payable</span><span>₹${grand.toLocaleString("en-IN")}</span></div>
+    `;
+  }
+
+  function checkoutCart() {
+    let subtotal = 0;
+    for (const c of state.cart) {
+      const p = state.products.find(x => x.sku === c.sku);
+      if (c.qty > p.stock) {
+        showToast(`Insufficient stock for ${p.name}`);
+        return;
+      }
+      p.stock -= c.qty;
+      subtotal += p.price * c.qty;
+    }
+    const pin = document.getElementById("checkoutPincode").value.trim();
+    const shipping = subtotal >= 1500 ? 0 : (pin.startsWith("411") || pin.startsWith("412") ? 60 : 110);
+    state.ordersRevenue += (subtotal + shipping);
+    state.cart = [];
+    updateCartBadge();
+    renderHome();
+    renderShop();
+    toggleCart(false);
+    showToast(`✅ Samagri Order Paid (₹${(subtotal + shipping).toLocaleString("en-IN")})! Stock decremented atomically.`);
+  }
+
+  function renderConsultations() {
+    document.getElementById("consultTypesGrid").innerHTML = state.consultations.map(c => `
+      <div class="card">
+        <div>
+          <span class="card-tag">${c.duration} Minutes • Private Video</span>
+          <h3>${c.name}</h3>
+          <p class="card-meta">${c.desc}</p>
+        </div>
+        <div class="card-footer">
+          <span class="price">₹${c.fee}</span>
+          <button class="btn btn-primary btn-sm" onclick="bookConsultation('${c.id}')">Book &amp; Pay</button>
+        </div>
+      </div>
+    `).join("");
+
+    const list = document.getElementById("confirmedConsultationsList");
+    if (state.bookedConsultations.length === 0) {
+      list.innerHTML = `<p class="card-meta">No consultations booked yet. Click "Book &amp; Pay" above to unlock a private meeting link.</p>`;
+    } else {
+      list.innerHTML = state.bookedConsultations.map(b => `
+        <div class="cart-item">
+          <div>
+            <strong>${b.ref} — ${b.name}</strong>
+            <div style="font-size:0.8rem; color:var(--green-700);">Payment Verified (₹${b.fee}) • Private Link Unlocked</div>
+          </div>
+          <a href="${b.link}" target="_blank" class="btn btn-maroon btn-sm" style="text-decoration:none;">Join Meeting</a>
+        </div>
+      `).join("");
+    }
+  }
+
+  function bookConsultation(id) {
+    const c = state.consultations.find(x => x.id === id);
+    const ref = "CONS-2026-" + Math.floor(1000 + Math.random() * 8999);
+    state.consultationRevenue += c.fee;
+    state.bookedConsultations.unshift({
+      ref,
+      name: c.name,
+      fee: c.fee,
+      link: "https://meet.google.com/new"
+    });
+    renderConsultations();
+    showToast(`✅ Consultation ${ref} confirmed! Private meeting link unlocked.`);
+  }
+
+  function renderAdmin() {
+    const pujaRev = state.bookings.reduce((s, b) => s + b.paid, 0);
+    const pendingBal = state.bookings.reduce((s, b) => s + b.balance, 0);
+    const totalRev = pujaRev + state.ordersRevenue + state.consultationRevenue;
+    const lowStockCount = state.products.filter(p => p.stock <= 5).length;
+
+    const kpis = [
+      { label: "Total Bookings", val: state.bookings.length },
+      { label: "Monthly Revenue (INR)", val: "₹" + totalRev.toLocaleString("en-IN") },
+      { label: "Pending Puja Balances", val: "₹" + pendingBal.toLocaleString("en-IN") },
+      { label: "Product Sales", val: "₹" + state.ordersRevenue.toLocaleString("en-IN") },
+      { label: "Consultation Revenue", val: "₹" + state.consultationRevenue.toLocaleString("en-IN") },
+      { label: "Upcoming Appointments", val: state.bookings.length + state.bookedConsultations.length },
+      { label: "Low Stock Alerts (≤5)", val: lowStockCount },
+      { label: "Active RBAC Role", val: "SUPER_ADMIN" }
+    ];
+
+    document.getElementById("adminKpiGrid").innerHTML = kpis.map(k => `
+      <div class="kpi-card">
+        <div class="kpi-label">${k.label}</div>
+        <div class="kpi-val">${k.val}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("adminBookingsTable").innerHTML = state.bookings.map(b => `
+      <tr>
+        <td><strong>${b.ref}</strong></td>
+        <td>${b.service}</td>
+        <td>${b.customer} (${b.locality})</td>
+        <td>${b.date} ${b.slot}</td>
+        <td>₹${b.balance.toLocaleString("en-IN")}</td>
+      </tr>
+    `).join("");
+
+    document.getElementById("adminInventoryTable").innerHTML = state.products.map(p => `
+      <tr>
+        <td>${p.sku}</td>
+        <td>${p.name}</td>
+        <td><span class="stock-badge ${p.stock <= 5 ? "stock-low" : "stock-ok"}">${p.stock}</span></td>
+        <td><button class="btn btn-outline-dark btn-sm" onclick="restockProduct('${p.sku}')">+5 Restock</button></td>
+      </tr>
+    `).join("");
+  }
+
+  function restockProduct(sku) {
+    const p = state.products.find(x => x.sku === sku);
+    if (p) {
+      p.stock += 5;
+      renderAdmin();
+      renderHome();
+      renderShop();
+      showToast(`Restocked ${p.sku} (+5 units). InventoryMovement logged.`);
+    }
+  }
+
+  function exportAdminCSV() {
+    const rows = [["Ref", "Service", "Customer", "Locality", "Date", "Slot", "Total", "Paid", "Balance"]];
+    state.bookings.forEach(b => rows.push([b.ref, b.service, b.customer, b.locality, b.date, b.slot, b.total, b.paid, b.balance]));
+    const csv = rows.map(r => r.join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "paurohitya-bookings-report.csv";
+    a.click();
+    showToast("CSV report downloaded.");
+  }
+
+  resizeCanvas();
+  requestAnimationFrame(drawWadaHero);
+  renderHome();
+  renderShop();
+  initBookingWizard();
+  renderConsultations();
+</script>
+</body>
+</html>
